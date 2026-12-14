@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catatan Keuangan Kost</title>
 <meta name="theme-color" content="#1f6f5c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d6efd">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link id="ic" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6f5c'/%3E%3Cpath d='M14 32 32 16l18 16v18H14z' fill='%23fff'/%3E%3Crect x='27' y='36' width='10' height='14' fill='%231f6f5c'/%3E%3C/svg%3E"><link id="ati" rel="apple-touch-icon" href="">
 <style>
 :root{--bg:#f6f5f1;--cd:#fff;--tx:#1d1d1b;--mu:#6b6a63;--bd:#e2e0d8;--ac:#1f6f5c;--ng:#b3402f;--b1:#1f6f5c;--b2:#c9743a;--b3:#2c4a7a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -535,4 +539,9 @@ else if(k==='vf'){const[c,m]=vfy(v('#vq'));$('#vr').innerHTML=`<div class="${c}"
 
 tab='home';
 boot();
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
 </script></body></html>
