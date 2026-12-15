@@ -1,4 +1,4 @@
-const CACHE = 'aplikasi-v1.0.3';
+const CACHE = 'aplikasi-v1.0.4';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
