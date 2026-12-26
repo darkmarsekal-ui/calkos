@@ -434,7 +434,7 @@ function pdfTable(title,sheets){const d=new Pdf(),z=8,lh=13;pdfHead(d,52,title);
 sheets.forEach(s=>{const R=s.rows,nc=Math.max(...R.map(r=>r.length)),f=v=>typeof v==='number'?(Number.isInteger(v)&&Math.abs(v)<1e5?String(v):nf(v)):String(v??''),ln=Array.from({length:nc},(_,i)=>Math.min(40,Math.max(5,...R.map(r=>f(r[i]).length)))),tl=ln.reduce((a,b)=>a+b,0),W=ln.map(l=>515*l/tl),X0=W.map((_,i)=>40+W.slice(0,i).reduce((a,b)=>a+b,0));
 if(y>760){d.page();y=50}d.tx(40,y,s.n,10.5,1);y+=8;
 R.forEach((r,ri)=>{if(y>800){d.page();y=50}if(ri===0&&r.length>1)d.rc(40,y,515,lh,'0.92 0.91 0.88');const b=ri===0||r.b||r.length===1;r.forEach((c,i)=>{const t=f(c),mx=r.length===1?99:Math.floor((W[i]-4)/(z*.52)),tx=cut(t,mx);typeof c==='number'?d.tx(X0[i]+W[i]-3,y+lh-3.5,tx,z,b,'r'):d.tx(X0[i]+3,y+lh-3.5,tx,z,b)});d.ln(40,555,y+lh);y+=lh});
-if(R.length<2){d.tx(43,y+lh-3.5,'Tidak ada data',z,0,'l',GY);y+=lh}y+=16});d.tx(40,832,'Dibuat dengan Catatan Keuangan Kost - '+ld(),7.5,0,'l',GY);return d.out()}
+if(R.length<2){d.tx(43,y+lh-3.5,'Tidak ada data',z,0,'l',GY);y+=lh}y+=32});d.tx(40,832,'Dibuat dengan Catatan Keuangan Kost - '+ld(),7.5,0,'l',GY);return d.out()}
 /* --- Ekspor kos & arus kas --- */
 const wd=R=>R[0].map((_,i)=>Math.min(40,Math.max(10,...R.map(r=>String(r[i]??'').length+2)))),
 xs=s=>[s.n.replace(/[\[\]:*?\/\\]/g,'-').slice(0,31),s.rows.map((r,i)=>r.map(c=>i?(typeof c==='number'&&Number.isInteger(c)&&Math.abs(c)<1e5?X(c,0):c):X(c,2))),wd(s.rows),1];
@@ -443,7 +443,7 @@ function kosSheets(){const R_=S.rooms.slice().sort((a,b)=>a.no.localeCompare(b.n
 {n:'Tagihan '+P,rows:[['Kamar','Penghuni','Jatuh tempo','Jumlah','Status'],...S.ten.filter(t=>tMs(t,P).includes(P)).map(t=>{const p=paidB(t,P),dd=dueD(t,P);return[rm(t.room).no,t.name,dd,t.pr,p?'Lunas '+p.t:dd<ld()?'Terlambat '+days(dd)+' hari':'Belum jatuh tempo']})]},
 {n:'Tunggakan',rows:[['Kamar','Penghuni','Bulan menunggak','Total'],...S.ten.map(t=>[t,arrears(t)]).filter(x=>x[1].length).map(([t,m])=>[rm(t.room).no,t.name,m.join(', '),m.length*t.pr])]},
 {n:'Riwayat Penghuni',rows:[HH,...hist(1)]},{n:'Tren Okupansi',rows:[['Bulan','Kamar terisi','Okupansi %'],...trend()]}]}
-V.ekspor=()=>`<div class="c"><b>Ekspor Data Kos &middot; ${pname(P)}</b><div class="mu">Berisi daftar kamar, tagihan ${pname(P)}, tunggakan, riwayat penghuni, dan tren okupansi 12 bulan.</div><div class="tp"><button class="p" data-k="xk">Unduh Excel (.xlsx)</button><button data-k="pk">Unduh PDF</button></div></div>`;
+V.ekspor=()=>`<div class="c"><b>Ekspor Data Kos &middot; ${pname(P)}</b><div class="mu">Excel berisi daftar kamar, tagihan ${pname(P)}, tunggakan, riwayat penghuni, dan tren okupansi 12 bulan. PDF berisi tunggakan dan riwayat penghuni. Tren okupansi diunduh terpisah.</div><div class="tp"><button class="p" data-k="xk">Unduh Excel (.xlsx)</button><button data-k="pk">Unduh PDF (tunggakan &amp; riwayat)</button><button data-k="pt">Unduh PDF Tren Okupansi</button></div></div>`;
 const AK0=V.aruskas,akR=()=>{const e=document.createElement('div');e.innerHTML=AK0();return[...e.querySelectorAll('.sheet tr')].map(tr=>{const c=[...tr.children].map(x=>{const s=x.textContent.trim();return/^-?Rp[\d.,]+$/.test(s)?num(s.replace('Rp','')):s});c.b=tr.classList.contains('t');return c})};
 V.aruskas=()=>`<div class="c np"><b>Ekspor arus kas ${pname(P)}</b><div class="tp"><button class="p" data-k="xa">Unduh Excel</button><button data-k="pa">Unduh PDF</button></div></div>`+AK0();
 /* --- Kuitansi --- */
@@ -464,7 +464,7 @@ if(k==='mode'){MODE=d.i==='home'?null:d.i;tab=MODE?MD[MODE][0]:'home';go();pop()
 else if(k==='su_t')$('#sut').insertAdjacentHTML('beforeend',trow);else if(k==='su_a')$('#sua').insertAdjacentHTML('beforeend',arow);else if(k==='su_x')b.closest('.srow').remove();else if(k==='su_ok')suDone();
 else if(k==='wad'){delete S.wa;sv();go()}
 else if(k==='rcm')rcModal(d.tid,d.m);else if(k==='rcp')dl('kuitansi-'+rm(S.ten.find(x=>x.id===+d.tid).room).no+'-'+d.m+'.pdf',rcPdf(d.tid,d.m));else if(k==='rcw')window.open(URL.createObjectURL(rcPdf(d.tid,d.m)),'_blank');
-else if(k==='xk')dl('data-kos-'+P+'.xlsx',xlsx(kosSheets().map(xs)));else if(k==='pk')dl('data-kos-'+P+'.pdf',pdfTable('Data Kos - '+pname(P),kosSheets()));
+else if(k==='xk')dl('data-kos-'+P+'.xlsx',xlsx(kosSheets().map(xs)));else if(k==='pk')dl('data-kos-'+P+'.pdf',pdfTable('Data Kos - '+pname(P),kosSheets().filter(s=>s.n==='Tunggakan'||s.n==='Riwayat Penghuni')));else if(k==='pt')dl('tren-okupansi-'+P+'.pdf',pdfTable('Tren Okupansi - '+pname(P),[{n:'Tren Okupansi 12 bulan',rows:[['Bulan','Kamar terisi','Okupansi %'],...trend()]}]));
 else if(k==='xa'){const R=akR();dl('arus-kas-'+P+'.xlsx',xlsx([['Arus Kas '+P,[[X(S.name,1)],[X('Laporan Arus Kas '+pname(P),3)],[],...R.map(r=>r.length===1?[X(r[0],3)]:r.b?[X(r[0],6),X(r[1],5)]:[X(r[0],8),r[1]])],[48,22],0]]))}
 else if(k==='pa')dl('arus-kas-'+P+'.pdf',pdfTable('Laporan Arus Kas - '+pname(P),[{n:'Arus Kas',rows:[['Uraian','Jumlah'],...akR()]}]))});
 document.addEventListener('change',e=>{const x=e.target;if(x.id==='wat'){S.wa=x.value;sv();go()}else if(x.id==='rhf'){RH=x.value;go()}else if(x.dataset&&x.dataset.prof){ens();S.prof=S.prof||{};S.prof[x.dataset.prof]=x.value.trim();sv()}});
